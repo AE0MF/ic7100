@@ -275,6 +275,8 @@ pub const IC7100: RadioCapabilities = RadioCapabilities {
     // and expose it. A negative fact, stated, because it is why this
     // radio's console has no waterfall.
     signal: SignalSupport::None,
+    // No CW over CAT declared yet (radio-cat-rs ADR 0023).
+    cw: None,
 };
 
 const FILTERS: FilterCapability = FilterCapability {

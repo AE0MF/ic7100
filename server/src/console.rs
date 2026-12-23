@@ -107,6 +107,8 @@ where
             // block. `None` says so; a console draws dashes rather than
             // its own struct defaults.
             levels: None,
+            // No CW over CAT on this radio (capabilities declare `cw: None`).
+            cw: None,
         })
     }
 
@@ -139,6 +141,15 @@ where
             Command::SetFilterWidth { .. } => {
                 Err("this radio selects filters as FIL1/2/3, not by width".to_string())
             }
+            // CW control (radio-cat-rs ADR 0023) is not offered: this radio
+            // declares `cw: None`, so `cat_rigctl` refuses these before they
+            // reach the queue. Listed rather than swept into a `_` arm for
+            // the same reason as `AttachDevice`.
+            Command::SetKeyerSpeed { .. }
+            | Command::ArmCwTransmit { .. }
+            | Command::SendCwText { .. }
+            | Command::AbortCw
+            | Command::DisarmCw => Err("no CW control on this radio yet".to_string()),
         }
     }
 }
